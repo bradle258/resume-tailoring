@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Remote Role Studio Autofill",
+  "version": "0.2.0",
+  "description": "Keep the selected applicant profile associated with a job tab; preview and fill approved fields. Never submits applications.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": {"service_worker":"worker.js"},
+  "content_scripts": [{"matches":["http://127.0.0.1/*","http://localhost/*"],"js":["bridge.js"],"run_at":"document_idle"}],
+  "action": {"default_popup":"popup.html","default_title":"Remote Role Studio"}
+}
